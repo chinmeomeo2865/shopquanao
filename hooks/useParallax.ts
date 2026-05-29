@@ -27,15 +27,17 @@ interface UseParallaxOptions {
 }
 
 export function useParallax(speed = 0.1, options: UseParallaxOptions = {}): {
-  ref: React.RefObject<HTMLElement>
-  y: MotionValue<string>
+  ref: React.RefObject<HTMLElement | null>
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  y: MotionValue<any>
 } {
   const { smooth = false, offset = ["start end", "end start"] } = options
   const ref = useRef<HTMLElement>(null)
 
   const { scrollYProgress } = useScroll({
     target: ref as React.RefObject<HTMLElement>,
-    offset,
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    offset: offset as any,
   })
 
   const rawY = useTransform(
@@ -65,14 +67,15 @@ export function useParallax(speed = 0.1, options: UseParallaxOptions = {}): {
    ============================================================ */
 
 export function useScrollReveal(offset?: [string, string]): {
-  ref: React.RefObject<HTMLElement>
+  ref: React.RefObject<HTMLElement | null>
   progress: MotionValue<number>
 } {
   const ref = useRef<HTMLElement>(null)
 
   const { scrollYProgress } = useScroll({
     target: ref as React.RefObject<HTMLElement>,
-    offset: offset ?? ["start 90%", "end 10%"],
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    offset: (offset ?? ["start 90%", "end 10%"]) as any,
   })
 
   return { ref, progress: scrollYProgress }

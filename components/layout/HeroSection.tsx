@@ -56,7 +56,7 @@ export function HeroSection({
   const [index, setIndex]   = useState(0)
   const [paused, setPaused] = useState(false)
   const reduceMotion        = useReducedMotion()
-  const timerRef            = useRef<ReturnType<typeof setInterval>>()
+  const timerRef            = useRef<ReturnType<typeof setInterval> | undefined>(undefined)
 
   const advance = useCallback(() => {
     setIndex((prev) => (prev + 1) % slides.length)
