@@ -1,0 +1,409 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   DESIGN SYSTEM — Fashion Minimalist Black & White
+   Color system + Shadows + Typography + Component classes
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* --- Backgrounds --- */
+    --background:          0 0% 100%;   /* #FFFFFF — main canvas */
+    --background-subtle:   0 0% 98%;    /* #FAFAFA — alternate sections */
+    --surface:             0 0% 96%;    /* #F5F5F5 — card fills, inputs */
+    --surface-hover:       0 0% 93%;    /* #EDEDED — card hover state */
+    --surface-active:      0 0% 90%;    /* #E5E5E5 — pressed state */
+
+    /* --- Foregrounds / Text --- */
+    --foreground:          0 0% 4%;     /* #0A0A0A — primary text */
+    --foreground-secondary:0 0% 9%;     /* #171717 — headings */
+    --foreground-muted:    0 0% 45%;    /* #737373 — body secondary */
+    --foreground-subtle:   0 0% 64%;    /* #A3A3A3 — placeholders, captions */
+    --foreground-disabled: 0 0% 78%;    /* #C7C7C7 — disabled text */
+
+    /* --- Borders --- */
+    --border:              0 0% 90%;    /* #E5E5E5 — default dividers */
+    --border-strong:       0 0% 83%;    /* #D4D4D4 — emphasized borders */
+    --border-focus:        0 0% 4%;     /* #0A0A0A — input focus ring */
+
+    /* --- Primary (main interactive) --- */
+    --primary:             0 0% 4%;     /* #0A0A0A — black buttons */
+    --primary-foreground:  0 0% 98%;    /* #FAFAFA — white text on black */
+    --primary-hover:       0 0% 15%;    /* #262626 — hover state */
+    --primary-active:      0 0% 25%;    /* #404040 — pressed state */
+
+    /* --- Secondary (ghost/outline) --- */
+    --secondary:           0 0% 100%;   /* #FFFFFF — transparent/white bg */
+    --secondary-foreground:0 0% 4%;     /* #0A0A0A — black text */
+    --secondary-hover:     0 0% 96%;    /* #F5F5F5 — subtle fill on hover */
+
+    /* --- Overlay (image overlays, modals) --- */
+    --overlay:             0 0% 0%;     /* #000000 — use with opacity */
+    --overlay-light:       0 0% 100%;   /* #FFFFFF — use with opacity */
+
+    /* --- Feedback (minimal — no colors) --- */
+    --destructive:         0 0% 20%;    /* near-black for error state */
+    --destructive-foreground: 0 0% 98%;
+
+    /* --- Radius (sharp = fashion, 0px default) --- */
+    --radius:              0px;
+    --radius-sm:           2px;
+    --radius-md:           4px;
+  }
+
+  /* ============================================================
+     DARK MODE
+     Dark background NOT pure black (#000) — use #0C0C0C
+     Foreground NOT pure white (#FFF) — use warm #F5F0EB tint
+     ============================================================ */
+  .dark {
+    /* --- Backgrounds --- */
+    --background:          0 0% 5%;     /* #0D0D0D — main canvas */
+    --background-subtle:   0 0% 7%;     /* #121212 — alternate sections */
+    --surface:             0 0% 10%;    /* #1A1A1A — card fills */
+    --surface-hover:       0 0% 14%;    /* #242424 — card hover */
+    --surface-active:      0 0% 18%;    /* #2E2E2E — pressed */
+
+    /* --- Foregrounds / Text --- */
+    --foreground:          30 10% 96%;  /* #F5F2EE — slight warm tint */
+    --foreground-secondary:0 0% 90%;    /* #E5E5E5 — headings */
+    --foreground-muted:    0 0% 64%;    /* #A3A3A3 — body secondary */
+    --foreground-subtle:   0 0% 40%;    /* #666666 — placeholders */
+    --foreground-disabled: 0 0% 25%;    /* #404040 — disabled */
+
+    /* --- Borders --- */
+    --border:              0 0% 15%;    /* #262626 — default dividers */
+    --border-strong:       0 0% 25%;    /* #404040 — emphasized */
+    --border-focus:        0 0% 90%;    /* #E5E5E5 — focus ring (inverted) */
+
+    /* --- Primary --- */
+    --primary:             30 10% 96%;  /* #F5F2EE — off-white buttons */
+    --primary-foreground:  0 0% 5%;     /* #0D0D0D — dark text on light */
+    --primary-hover:       0 0% 85%;    /* #D9D9D9 — hover */
+    --primary-active:      0 0% 75%;    /* #BFBFBF — pressed */
+
+    /* --- Secondary --- */
+    --secondary:           0 0% 5%;     /* transparent/dark bg */
+    --secondary-foreground:0 0% 90%;    /* #E5E5E5 */
+    --secondary-hover:     0 0% 10%;    /* #1A1A1A — subtle fill */
+
+    /* --- Overlay --- */
+    --overlay:             0 0% 0%;
+    --overlay-light:       0 0% 100%;
+
+    /* --- Feedback --- */
+    --destructive:         0 0% 75%;
+    --destructive-foreground: 0 0% 5%;
+  }
+}
+
+/* ============================================================
+   SHADOW TOKENS — minimal, barely-there
+   Dark mode automatically increases opacity for visibility
+   ============================================================ */
+
+  :root {
+    --shadow-xs: 0 1px 2px  rgba(0,0,0,0.04);
+    --shadow-sm: 0 2px 8px  rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+    --shadow-xl: 0 16px 48px rgba(0,0,0,0.12);
+  }
+
+  .dark {
+    --shadow-xs: 0 1px 2px  rgba(0,0,0,0.20);
+    --shadow-sm: 0 2px 8px  rgba(0,0,0,0.30);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.40);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.50);
+    --shadow-xl: 0 16px 48px rgba(0,0,0,0.60);
+  }
+
+/* ============================================================
+   SEMANTIC UTILITIES
+   ============================================================ */
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Scrollbar — minimal */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-border-strong rounded-none; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-foreground-subtle; }
+
+  /* Selection */
+  ::selection {
+    @apply bg-foreground text-background;
+  }
+
+  .dark ::selection {
+    @apply bg-foreground text-background;
+  }
+}
+
+/* ============================================================
+   SKELETON SHIMMER
+   ============================================================ */
+
+@layer components {
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--surface))       0%,
+      hsl(var(--surface-hover)) 40%,
+      hsl(var(--surface))       80%
+    );
+    background-size: 200% 100%;
+    animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+/* ============================================================
+   TYPOGRAPHY UTILITIES
+   Semantic type scale for luxury fashion.
+   Import as className — eliminates manual Tailwind stacking.
+
+   Hierarchy:
+   .type-display-xl  — hero headlines (80–96px)
+   .type-display-lg  — section hero (60–72px)
+   .type-display-md  — campaign headings (48–60px)
+   .type-display-sm  — large section heads (36–48px)
+   .type-heading     — standard section heading (28–36px)
+   .type-subheading  — supporting heading (20–24px)
+   .type-eyebrow     — label above heading
+   .type-body-lg     — comfortable reading
+   .type-body        — standard body
+   .type-body-sm     — captions, footnotes
+   .type-ui          — navigation, buttons, tags
+   ============================================================ */
+
+@layer components {
+  /* Display — hero/campaign */
+  .type-display-xl {
+    @apply font-display text-6xl sm:text-7xl lg:text-8xl xl:text-9xl
+           font-light tracking-tighter leading-[0.88];
+  }
+  .type-display-lg {
+    @apply font-display text-5xl sm:text-6xl lg:text-7xl
+           font-light tracking-tighter leading-[0.90];
+  }
+  .type-display-md {
+    @apply font-display text-4xl sm:text-5xl lg:text-6xl
+           font-light tracking-tight leading-[0.92];
+  }
+  .type-display-sm {
+    @apply font-display text-3xl sm:text-4xl lg:text-5xl
+           font-light tracking-tight leading-[1.00];
+  }
+
+  /* Section headings */
+  .type-heading {
+    @apply text-2xl sm:text-3xl md:text-4xl
+           font-light tracking-tight leading-[1.08];
+  }
+  .type-subheading {
+    @apply text-xl sm:text-2xl
+           font-light tracking-tight leading-[1.2];
+  }
+
+  /* Eyebrow — above headings */
+  .type-eyebrow {
+    @apply text-[10px] uppercase tracking-[0.3em]
+           text-foreground-subtle leading-none font-normal;
+  }
+
+  /* Body — generous line-height for luxury feel */
+  .type-body-lg {
+    @apply text-base leading-[1.85] text-foreground-muted;
+  }
+  .type-body {
+    @apply text-sm leading-[1.8] text-foreground-muted;
+  }
+  .type-body-sm {
+    @apply text-xs leading-[1.7] text-foreground-subtle;
+  }
+
+  /* UI text — navigation, buttons, labels */
+  .type-ui {
+    @apply text-[10px] uppercase tracking-[0.22em] font-normal;
+  }
+  .type-ui-sm {
+    @apply text-[9px] uppercase tracking-[0.28em] font-normal;
+  }
+
+  /* Price — tabular nums aligned */
+  .type-price {
+    @apply text-sm font-medium tabular-nums tracking-tight;
+  }
+  .type-price-lg {
+    @apply text-base font-medium tabular-nums tracking-tight;
+  }
+}
+
+/* ============================================================
+   LAYOUT UTILITIES
+   ============================================================ */
+
+@layer utilities {
+  /* Aspect ratios for fashion photography */
+  .aspect-fashion   { aspect-ratio: 3 / 4; }   /* portrait — product standard */
+  .aspect-editorial { aspect-ratio: 4 / 5; }   /* editorial cards */
+  .aspect-campaign  { aspect-ratio: 16 / 9; }  /* wide banner */
+  .aspect-square    { aspect-ratio: 1 / 1; }
+
+  /* Reading measure — text width for optimal readability */
+  .measure-xs  { max-width: 20ch; }
+  .measure-sm  { max-width: 40ch; }
+  .measure     { max-width: 60ch; }   /* optimal reading */
+  .measure-lg  { max-width: 75ch; }
+
+  /* Visually hide but keep accessible */
+  .sr-only-focusable:not(:focus) {
+    @apply sr-only;
+  }
+}
+
+/* ============================================================
+   HOVER STATE PATTERNS
+   Usage: className="group" on parent, child uses group-hover:*
+   ============================================================ */
+
+@layer components {
+  /* Product card image zoom (legacy helper — use group/card pattern instead) */
+  .img-hover {
+    @apply overflow-hidden;
+  }
+  .img-hover img {
+    @apply transition-transform duration-500 ease-out will-change-transform;
+  }
+  .img-hover:hover img {
+    @apply scale-105;
+  }
+
+  /* Underline link — fashion editorial style */
+  .link-underline {
+    @apply relative inline-block;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-px bg-foreground transition-all duration-300 ease-out;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Button base */
+  .btn {
+    @apply inline-flex items-center justify-center
+           text-sm tracking-widest uppercase
+           transition-colors duration-200 ease-out
+           disabled:pointer-events-none disabled:opacity-40
+           focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-border-focus;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary text-primary-foreground
+           hover:bg-primary-hover active:bg-primary-active
+           px-8 py-3;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border-strong bg-secondary text-secondary-foreground
+           hover:bg-secondary-hover active:bg-surface-active
+           px-8 py-3;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-foreground
+           hover:bg-surface active:bg-surface-active
+           px-4 py-2;
+  }
+
+  /* Input base */
+  .input-base {
+    @apply w-full bg-transparent
+           border-b border-border
+           py-2 text-sm text-foreground placeholder:text-foreground-subtle
+           transition-colors duration-200
+           focus:outline-none focus:border-border-focus;
+  }
+}
+
+/* ============================================================
+   ANIMATION TOKENS
+   ============================================================ */
+
+@layer utilities {
+  /* Shadows via CSS variable */
+  .shadow-xs { box-shadow: var(--shadow-xs); }
+  .shadow-sm { box-shadow: var(--shadow-sm); }
+  .shadow-md { box-shadow: var(--shadow-md); }
+  .shadow-lg { box-shadow: var(--shadow-lg); }
+  .shadow-xl { box-shadow: var(--shadow-xl); }
+
+  /* Spacing system shorthands */
+  .section-sm  { @apply py-12 md:py-16; }
+  .section-md  { @apply py-16 md:py-24; }
+  .section-lg  { @apply py-20 md:py-32; }
+  .section-xl  { @apply py-28 md:py-40; }
+  .container   { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+
+  /* Typography shorthands */
+  .text-label  { @apply text-2xs uppercase tracking-widest font-medium; }
+  .text-price  { @apply text-sm font-medium tabular-nums; }
+
+  /* Animations */
+  .animate-fade-in {
+    animation: fadeIn 300ms ease-out forwards;
+  }
+  .animate-slide-up {
+    animation: slideUp 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-slide-in-right {
+    animation: slideInRight 350ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .animate-scale-in {
+    animation: scaleIn 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
